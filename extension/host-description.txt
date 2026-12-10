@@ -1,0 +1,3 @@
+Native Messaging Host for Chrome Side Panel
+
+This host runs the project Node service in-process and serves the extension. It is not a remote server. It must be registered by the user/installer once; Chrome extensions are not allowed to install or launch arbitrary executables directly.
