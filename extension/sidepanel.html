@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>红果短剧</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">红</div>
+    <div class="brand-copy"><strong>红果短剧</strong><span>Chrome 侧边栏</span></div>
+    <button id="settings-toggle" class="icon-button" type="button" title="连接设置" aria-label="连接设置">⚙</button>
+  </header>
+
+  <section id="connection-panel" class="connection-panel" hidden>
+    <h2>连接设置</h2>
+    <p>输入红果 Web 服务配置的访问令牌。令牌只保存在此 Chrome 用户的扩展本地存储中。</p>
+    <label for="token-input">HONGGUO_TOKEN</label>
+    <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="至少32个字符">
+    <div class="settings-actions">
+      <button id="save-token" class="primary" type="button">保存并连接</button>
+      <button id="clear-token" class="quiet" type="button">清除令牌</button>
+    </div>
+    <p class="muted">本扩展通过本机 127.0.0.1:43127 桥接到你配置的红果 Web 服务；不会把令牌写入项目文件。</p>
+  </section>
+
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <nav class="tabs" aria-label="主导航">
+    <button class="tab active" data-view="search" type="button">搜索</button>
+    <button class="tab" data-view="tasks" type="button">下载任务</button>
+  </nav>
+
+  <main>
+    <section id="view-search" class="view">
+      <form id="search-form" class="search-form">
+        <label class="sr-only" for="query">搜索短剧</label>
+        <input id="query" type="search" maxlength="200" placeholder="输入短剧名称" required>
+        <button class="primary" type="submit">搜索</button>
+      </form>
+      <div id="search-results" class="stack" aria-live="polite"></div>
+      <section id="series-panel" class="series-panel" hidden>
+        <div class="section-heading"><div><p class="eyebrow">分集目录</p><h2 id="series-title"></h2></div><button id="close-series" class="quiet" type="button">收起</button></div>
+        <div class="download-options">
+          <label for="quality">画质</label>
+          <select id="quality"><option value="auto">自动</option><option value="1080p">1080P</option><option value="720p">720P</option></select>
+          <button id="select-all" class="quiet" type="button">全选</button>
+        </div>
+        <div id="episodes" class="episode-list"></div>
+        <button id="download-selected" class="primary full" type="button">下载所选分集</button>
+      </section>
+    </section>
+
+    <section id="view-tasks" class="view" hidden>
+      <div class="section-heading task-heading"><div><p class="eyebrow">本机 Web 服务队列</p><h2>下载任务</h2></div><button id="refresh-tasks" class="quiet" type="button">刷新</button></div>
+      <div id="tasks-list" class="stack" aria-live="polite"></div>
+      <button id="merge-selected" class="quiet full" type="button">合并所选已完成分集</button>
+    </section>
+  </main>
+  <footer><span id="connection-state">尚未连接</span><span>静音播放请在系统音量关闭后进行</span></footer>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

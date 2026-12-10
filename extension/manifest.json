@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "红果短剧 · Chrome 侧边栏",
+  "version": "1.0.0",
+  "description": "在 Chrome 侧边栏搜索红果短剧、管理下载并保存已完成的视频。",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "sidePanel", "downloads"],
+  "host_permissions": ["http://127.0.0.1:43127/*"],
+  "background": { "service_worker": "service-worker.js" },
+  "action": { "default_title": "打开红果短剧侧边栏" },
+  "side_panel": { "default_path": "sidepanel.html" }
+}
